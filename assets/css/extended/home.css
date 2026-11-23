@@ -1,0 +1,131 @@
+/* Home hero ----------------------------------------------------------------
+   The site name already lives in the header, so the home page opens with the
+   tagline instead of repeating it. Labels use a monospace face to match the
+   notebook feel of the post pages. */
+
+.home-hero {
+    padding-block-start: clamp(1.75rem, 5vw, 3.25rem);
+}
+
+.home-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.home-kicker::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+}
+
+.home-tagline {
+    max-width: 22ch;
+    margin: 1.15rem 0 0;
+    font-size: clamp(2.125rem, 4.6vw, 3rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.home-intro {
+    max-width: 54ch;
+    margin-top: 1.35rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--secondary);
+}
+
+.home-intro p {
+    margin: 0;
+}
+
+.home-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.75rem;
+    margin-top: 1.5rem;
+}
+
+.home-links a.home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.35rem;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.home-links a.home-link:hover,
+.home-links a.home-link:focus-visible {
+    color: var(--primary);
+}
+
+.home-links a.home-link svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+}
+
+/* Transition into the post list ------------------------------------------- */
+
+.home-writing {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: clamp(2.5rem, 6vw, 4rem) 0 1.25rem;
+}
+
+.home-writing-title {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.home-writing-rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--tertiary);
+}
+
+.home-writing-count {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary);
+}
+
+@media screen and (max-width: 768px) {
+    .home-tagline {
+        max-width: 20ch;
+    }
+
+    .home-intro {
+        font-size: 1rem;
+    }
+
+    .home-links {
+        margin-top: 1.35rem;
+    }
+}

@@ -21,7 +21,7 @@ pagination:
 # Used by the search page and by the post list on the home page.
 params:
   env: "production"
-  description: "Simulation, ML and the math between."
+  description: "Simulation, estimation and learning."
   author: "Likhith"
 
   # Which folders hold blog posts (so the home page lists only those).
@@ -30,9 +30,12 @@ params:
   # Text on the home page.
   homeInfoParams:
     Title: "Gradient Thinker"
+    Kicker: "Notebook"
     Content: >
-      Notes on simulation, machine learning and the math that connects them —
-      written while I learn, mostly so that future me can retrace the steps.
+      I'm an engineering student, and these are my working notes: numerical
+      methods, reinforcement learning, and simulations that don't converge on
+      the first try. I write them mostly so that future me can retrace the
+      steps, and see where I was wrong.
 
   # Look and feel
   defaultTheme: "auto"        # auto | light | dark
@@ -62,8 +65,10 @@ params:
   # Icons shown in the header. Add more: https://github.com/adityatelange/hugo-PaperMod/wiki/Icons
   socialIcons:
     - name: "github"
+      label: "GitHub"
       url: "https://github.com/LIKHITH453"
     - name: "rss"
+      label: "RSS"
       url: "index.xml"
 
   assets:

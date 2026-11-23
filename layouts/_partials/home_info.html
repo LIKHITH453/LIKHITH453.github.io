@@ -1,0 +1,35 @@
+{{- with site.Params.homeInfoParams }}
+{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+<section class="home-hero">
+    <p class="home-kicker">{{ .Kicker | default "Notebook" }}{{ with site.Params.author }} · {{ . }}{{ end }}</p>
+
+    <h1 class="home-tagline">{{ site.Params.description | default site.Title }}</h1>
+
+    {{- with .Content }}
+    <div class="home-intro">
+        {{ . | $.Page.RenderString (dict "display" "block") }}
+    </div>
+    {{- end }}
+
+    {{- with site.Params.socialIcons }}
+    <div class="home-links">
+        {{- range . }}
+        {{- $external := strings.HasPrefix (trim .url " ") "http" }}
+        <a class="home-link" href="{{ trim .url " " | safeURL }}"
+            {{- if $external }} target="_blank" rel="noopener noreferrer me"{{ end }}>
+            {{- partial "svg.html" . }}
+            <span>{{ .label | default (.name | title) }}</span>
+        </a>
+        {{- end }}
+    </div>
+    {{- end }}
+</section>
+
+<div class="home-writing">
+    <h2 class="home-writing-title">Writing</h2>
+    <span class="home-writing-rule" aria-hidden="true"></span>
+    {{- if $posts }}
+    <span class="home-writing-count">{{ len $posts }} post{{ if ne (len $posts) 1 }}s{{ end }}</span>
+    {{- end }}
+</div>
+{{- end }}
