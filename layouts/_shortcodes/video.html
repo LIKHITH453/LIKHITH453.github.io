@@ -1,0 +1,44 @@
+{{- /*
+  Self-hosted video for a post. Overrides PaperMod's minimal version so that
+  autoplay/loop/poster/caption work and the file can live in the page bundle.
+
+  Usage:
+    {{< video src="descent.mp4" caption="Gradient descent, 90 steps." >}}
+    {{< video src="clip.mp4" autoplay="true" loop="true" poster="poster.jpg" >}}
+
+  Only local files: the Content-Security-Policy allows media from this origin
+  only, so a third-party player would be blocked (by design).
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- if not $src -}}
+  {{- errorf "video shortcode: the %q parameter is required (%s)" "src" .Position -}}
+{{- end -}}
+
+{{- $file := or (.Page.Resources.GetMatch $src) (resources.Get (printf "%s" $src)) -}}
+{{- $url := $src -}}
+{{- with $file }}{{ $url = .RelPermalink }}{{ end -}}
+
+{{- $posterURL := "" -}}
+{{- with .Get "poster" -}}
+  {{- $p := or ($.Page.Resources.GetMatch .) (resources.Get .) -}}
+  {{- $posterURL = cond (ne $p nil) $p.RelPermalink . -}}
+{{- end -}}
+
+{{- $autoplay := eq (.Get "autoplay" | default "false") "true" -}}
+{{- $loop := eq (.Get "loop" | default "false") "true" -}}
+{{- $controls := ne (.Get "controls" | default "true") "false" -}}
+{{- $width := .Get "width" -}}
+
+<figure class="post-media">
+  <video
+    src="{{ $url }}"
+    {{- with $posterURL }} poster="{{ . }}"{{ end }}
+    {{- if $controls }} controls{{ end }}
+    {{- if $autoplay }} autoplay muted{{ end }}
+    {{- if $loop }} loop{{ end }}
+    {{- with $width }} width="{{ . }}"{{ end }}
+    playsinline preload="metadata"></video>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

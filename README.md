@@ -76,6 +76,42 @@ security policy or picks up inline scripts.
 | `.github/workflows/deploy.yml` | Builds and publishes the site |
 | `.github/dependabot.yml` | Monthly PRs to update the theme and Actions |
 
+## Animating a post
+
+Motion inside a post has to be a local file: raw HTML is disabled and the CSP
+blocks third-party embeds. Three routes, all covered in the draft post
+`content/posts/animating-posts/` (copy it as a template):
+
+| Format | Best for | Notes |
+| --- | --- | --- |
+| Animated SVG | diagrams, schematics, vector flow fields | KBs; animates with `<animate>` or CSS inside the file; no JS |
+| GIF | short simulation output | heavy, cannot be paused, 256 colours |
+| MP4 | anything longer, or that a reader may want to pause | smallest; use the `video` shortcode |
+
+```markdown
+![Streamlines over a backward-facing step](step-flow.svg)
+![Gradient descent](descent.gif)
+
+{{</* video src="descent.mp4" poster="descent-poster.jpg" caption="…" */>}}
+```
+
+The `video` shortcode accepts `src`, `poster`, `caption`, `width`, and
+`autoplay="true" loop="true" controls="false"`. Put the media in the post's own
+folder (`content/posts/<slug>/index.md` + files) so Hugo hashes and copies it
+with the post.
+
+Frames → GIF/MP4:
+
+```bash
+magick -delay 5 -loop 0 _frame_*.png -resize 600x -layers Optimize descent.gif
+ffmpeg -framerate 20 -i _frame_%03d.png -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
+       -c:v libx264 -pix_fmt yuv420p -crf 26 -movflags +faststart descent.mp4
+```
+
+Honour `prefers-reduced-motion` in CSS and SVG. GIFs ignore it, which is why
+MP4 with controls is the better default. For mathematical animation,
+[Manim](https://www.manim.community/) renders to MP4 directly.
+
 ## Security notes
 
 - **No raw HTML in Markdown.** `markup.goldmark.renderer.unsafe` stays `false`,

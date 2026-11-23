@@ -1,0 +1,41 @@
+/* Media inside posts: figures, captions, self-hosted video.
+   Kept deliberately plain so it matches the theme's post typography. */
+
+.post-content figure.post-media {
+    margin: 2rem 0;
+}
+
+.post-media video,
+.post-media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+}
+
+.post-media video {
+    width: 100%;
+}
+
+.post-media figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--secondary);
+    text-align: center;
+}
+
+/* A plain Markdown image inside a post also gets breathing room. */
+.post-content > p > img {
+    margin: 1.5rem auto;
+}
+
+/* Nothing above should move on its own when the reader asked for less motion;
+   GIFs and SVGs animate regardless, so prefer MP4 with controls for loops
+   that are long or attention-grabbing. */
+@media (prefers-reduced-motion: reduce) {
+    .post-media video[autoplay] {
+        animation: none;
+    }
+}
