@@ -1,0 +1,78 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Least privilege by default; the deploy job asks for the two scopes it needs.
+permissions:
+  contents: read
+
+# Never let two deploys run at the same time.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: "0.170.1"
+  HUGO_SHA256: "841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8"
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned to a commit SHA, not a moving tag: a hijacked tag cannot change
+      # the code that runs here.
+      - name: Check out repository (including the PaperMod submodule)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install Hugo (pinned version, checksum verified)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HUGO_SHA256}  /tmp/hugo.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf /tmp/hugo.tar.gz -C "$HOME/.local/bin" hugo
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/hugo" version
+
+      - name: Build site
+        run: hugo --minify --gc --panicOnWarning
+
+      # Refuse to publish a build that quietly lost a theme asset.
+      - name: Sanity-check the build
+        run: |
+          set -euo pipefail
+          test -f public/index.html
+          test -f public/index.json
+          grep -q 'Content-Security-Policy' public/index.html
+          if grep -rIl '<script>' public --include='*.html'; then
+            echo "::error::Inline <script> found — it would be blocked by the CSP."
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./public
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

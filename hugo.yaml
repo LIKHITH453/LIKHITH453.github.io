@@ -1,0 +1,110 @@
+# ---------------------------------------------------------------------------
+# Gradient Thinker — site configuration
+# Docs for every key: https://gohugo.io/configuration/
+# ---------------------------------------------------------------------------
+baseURL: "https://likhith453.github.io/"
+title: "Gradient Thinker"
+locale: "en-us"
+theme: "PaperMod"
+
+# Do not publish drafts or dated-in-the-future posts by accident.
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+
+# /robots.txt is generated for us.
+enableRobotsTXT: true
+
+pagination:
+  pagerSize: 10
+
+# Used by the search page and by the post list on the home page.
+params:
+  env: "production"
+  description: "Simulation, ML and the math between."
+  author: "Likhith"
+
+  # Which folders hold blog posts (so the home page lists only those).
+  mainSections: ["posts"]
+
+  # Text on the home page.
+  homeInfoParams:
+    Title: "Gradient Thinker"
+    Content: >
+      Notes on simulation, machine learning and the math that connects them —
+      written while I learn, mostly so that future me can retrace the steps.
+
+  # Look and feel
+  defaultTheme: "auto"        # auto | light | dark
+  ShowReadingTime: true
+  ShowWordCount: false
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowPostNavLinks: true
+  ShowShareButtons: false     # keeps the page free of third-party share widgets
+  ShowToc: false
+  TocOpen: false
+
+  # RSS
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+
+  # Search (runs fully in the browser, no third-party service)
+  fuseOpts:
+    isCaseSensitive: false
+    includeScore: false
+    shouldSort: true
+    includeMatches: false
+    findAllMatches: true
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+  # Icons shown in the header. Add more: https://github.com/adityatelange/hugo-PaperMod/wiki/Icons
+  socialIcons:
+    - name: "github"
+      url: "https://github.com/LIKHITH453"
+    - name: "rss"
+      url: "index.xml"
+
+  assets:
+    # Fingerprinting (hashing filenames) is on: it also gives us subresource
+    # integrity attributes on the stylesheet.
+    disableFingerprinting: false
+    favicon: "favicon.ico"
+    favicon16x16: "favicon-16x16.png"
+    favicon32x32: "favicon-32x32.png"
+    apple_touch_icon: "apple-touch-icon.png"
+
+menu:
+  main:
+    - name: Posts
+      url: /posts/
+      weight: 10
+    - name: About
+      url: /about/
+      weight: 20
+    - name: Search
+      url: /search/
+      weight: 30
+
+# The home page also emits index.json, which the search page reads.
+outputs:
+  home: ["HTML", "RSS", "JSON"]
+
+markup:
+  goldmark:
+    # SECURITY: false means Markdown is *not* allowed to inject raw HTML.
+    # Leave this off — turning it on re-opens script-injection holes.
+    renderer:
+      unsafe: false
+    parser:
+      autoHeadingID: true
+      autoHeadingIDType: "github"
+  highlight:
+    noClasses: false
+    codeFences: true
+    lineNos: false
+    lineNumbersInTable: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
