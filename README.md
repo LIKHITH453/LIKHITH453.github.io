@@ -72,6 +72,7 @@ security policy or picks up inline scripts.
 | `layouts/_partials/footer.html` | Copy of the theme's footer, with inline scripts externalised |
 | `static/js/theme-init.js` | Applies your light/dark preference before first paint |
 | `static/js/main.js` | Theme toggle, copy buttons, back-to-top, smooth anchors |
+| `static/katex/` | Self-hosted KaTeX CSS and fonts for math posts |
 | `themes/PaperMod` | Theme, as a git submodule pinned to one commit |
 | `.github/workflows/deploy.yml` | Builds and publishes the site |
 | `.github/dependabot.yml` | Monthly PRs to update the theme and Actions |
@@ -111,6 +112,20 @@ ffmpeg -framerate 20 -i _frame_%03d.png -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" 
 Honour `prefers-reduced-motion` in CSS and SVG. GIFs ignore it, which is why
 MP4 with controls is the better default. For mathematical animation,
 [Manim](https://www.manim.community/) renders to MP4 directly.
+
+## Math in a post
+
+Add `math: true` to the front matter, then write LaTeX between `$...$` for
+inline math and `$$...$$` for a display equation. Hugo renders it at build time
+with KaTeX (`layouts/_markup/render-passthrough.html`), producing HTML and
+MathML, so pages need no maths JavaScript and the CSP is unchanged. An invalid
+formula fails the build (`throwOnError: true`) instead of showing raw TeX.
+
+KaTeX 0.16.45 is self-hosted under `static/katex/` (CSS, fonts, licence). Its
+stylesheet is linked only on pages with `math: true`
+(`layouts/_partials/extend_head.html`), so other pages do not download it.
+Display equations scroll sideways on narrow screens (`math.css`); post tables
+and wide SVG figures do the same via `tables.css` and `media.css`.
 
 ## Security notes
 

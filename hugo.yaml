@@ -105,6 +105,18 @@ markup:
     parser:
       autoHeadingID: true
       autoHeadingIDType: "github"
+    extensions:
+      # Render $...$ and $$...$$ through layouts/_markup/render-passthrough.html
+      # (KaTeX on the server, HTML + MathML, no JavaScript in the browser).
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['$$', '$$']
+            - ['\[', '\]']
+          inline:
+            - ['$', '$']
+            - ['\(', '\)']
   highlight:
     noClasses: false
     codeFences: true

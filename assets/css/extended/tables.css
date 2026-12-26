@@ -1,0 +1,11 @@
+/* A wide table scrolls inside its own box on a phone rather than widening
+   the page. Two- and three-column tables still fit without scrolling. */
+
+@media (max-width: 600px) {
+    .post-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}

@@ -1,0 +1,5 @@
+{{- /* Math pages load the self-hosted KaTeX stylesheet (fonts load from
+   /katex/fonts/). Other pages do not pay for it. No JavaScript. */ -}}
+{{- if .Param "math" }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+{{- end }}

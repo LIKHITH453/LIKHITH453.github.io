@@ -1,0 +1,15 @@
+/* KaTeX display math can be wider than a phone screen. Let it scroll inside
+   the formula instead of widening the page. */
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display > .katex {
+  display: inline-block;
+  min-width: max-content;
+  text-align: initial;
+}

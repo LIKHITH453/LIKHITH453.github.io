@@ -1,0 +1,13 @@
+{{- /*
+  Math block or inline expression, rendered by Hugo at build time with KaTeX.
+  The output is HTML + MathML, so the page needs no math JavaScript and the
+  site's script-src 'self' policy is unchanged.
+
+  Output a build error on invalid TeX instead of showing raw delimiters.
+*/ -}}
+{{- $opts := dict
+  "displayMode" (eq .Type "block")
+  "output" "htmlAndMathml"
+  "throwOnError" true
+-}}
+{{- transform.ToMath .Inner $opts -}}

@@ -39,3 +39,19 @@
         animation: none;
     }
 }
+
+/* On narrow screens, wide SVG diagrams stay at their natural reading size
+   inside a horizontal scroller instead of shrinking to an illegible thumb.
+   Only SVGs do this: photos and GIFs still fit the column. */
+@media (max-width: 720px) {
+    .post-content > p:has(> img[src$=".svg"]) {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+    }
+
+    .post-content > p:has(> img[src$=".svg"]) > img {
+        min-width: 720px;
+        max-width: none;
+    }
+}
